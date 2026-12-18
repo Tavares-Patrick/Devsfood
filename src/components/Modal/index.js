@@ -4,7 +4,7 @@ import {
     ModalBody 
     } from "./styled";
 
-export default ({ status, setStatus, children}) => {
+export default function Modal({ status, setStatus, children}) {
     const handleModalClick = (e) => {
         if(e.target.classList.contains('modalBg')) {
             setStatus(false);

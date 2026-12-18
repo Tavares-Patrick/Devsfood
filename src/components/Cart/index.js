@@ -26,7 +26,7 @@ import {
     WarningMessage
 } from './styled';
 
-export default () => {
+export default function Cart() {
     const dispatch = useDispatch();
     const products = useSelector(state => state.cart?.products || []);
 
@@ -34,12 +34,14 @@ export default () => {
     const [address, setAddress] = useState({
         cep: "",
         street: "",
+        number: "",
         place: "",
         cityState: ""
     });
     const [discountCode, setDiscountCode] = useState("");
     const [discountValue, setDiscountValue] = useState(0);
     const deliveryFee = 7.99;
+    const deliveryTotal = address.cep ? deliveryFee : 0;
 
     const handleCartClick = () => {
         setShow(!show);
@@ -52,8 +54,10 @@ export default () => {
         })
     }
 
-    const productsTotal = products.reduce((sum, item) => sum + item.price * item.qt, 0);
-    const total = productsTotal + (address.cep ? deliveryFee : 0) - discountValue;
+    const productsTotal = products.reduce((sum, item) => sum + Number(item.price || 0) * Number(item.qt || 0), 0);
+    const appliedDiscount = Math.min(discountValue, productsTotal + deliveryTotal);
+    const total = productsTotal + deliveryTotal - appliedDiscount;
+    const productCount = products.reduce((sum, item) => sum + Number(item.qt || 0), 0);
 
     const applyDiscount = () => {
         if (discountCode.trim().toUpperCase() === 'PROMO10') {
@@ -68,7 +72,7 @@ export default () => {
         <CartArea>
             <CartHeader onClick={handleCartClick}>
                 <CartIcon src="/assets/cart.png" />
-                <CartText>Meu Carrinho ({products?.length || 0})</CartText>
+                <CartText>Meu Carrinho ({productCount})</CartText>
                 {show && <CartIcon src="/assets/down.png" />}
             </CartHeader>
 
@@ -79,7 +83,7 @@ export default () => {
                             <ProductPhoto src={item.image} />
                             <ProductInfoArea>
                                 <ProductName>{item.name}</ProductName>
-                                <ProductPrice>R$ {item.price.toFixed(2)}</ProductPrice>
+                                <ProductPrice>R$ {Number(item.price || 0).toFixed(2)}</ProductPrice>
                             </ProductInfoArea>
                             <ProductQuantityArea>
                                 <ProductQtIcon
@@ -118,7 +122,7 @@ export default () => {
                 <SummaryArea>
                     <SummaryRow>
                         <SummaryLabel>Desconto</SummaryLabel>
-                        <SummaryValue>R$ {discountValue.toFixed(2)}</SummaryValue>
+                        <SummaryValue>R$ {appliedDiscount.toFixed(2)}</SummaryValue>
                     </SummaryRow>
 
                     {address.cep ? (

@@ -17,7 +17,7 @@ import {
     ProductPrice
 } from './styled';
 
-export default ({data , setStatus}) => {
+export default function ModalProduct({data , setStatus}) {
     const dispatch = useDispatch();
     const [qt, setQt] = useState(1);
 

@@ -7,7 +7,7 @@ import rootReducer from './reducers';
 const persistConfig = {
     key: 'root',
     storage,
-    whiteList: ['user','cart']
+    whitelist: ['user', 'cart']
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

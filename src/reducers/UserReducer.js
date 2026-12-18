@@ -3,7 +3,7 @@ const initialState = {
     name: 'Teste'
 };
 
-export default (state = initialState, action) => {
+export default function userReducer(state = initialState, action) {
     switch(action.type) {
         case 'SET_TOKEN':
             return {...state, token: action.payload.token};

@@ -1,5 +1,5 @@
 import React from 'react';
-import { useHistory, useLocation } from 'react-router-dom/cjs/react-router-dom.min';
+import { useHistory, useLocation } from 'react-router-dom';
 import {LinkArea, LinkIcon} from './styled';
 
 const MenuItem = ({title, icon, link}) => {

@@ -1,6 +1,5 @@
 import React from 'react';
 import { BrowserRouter, Switch, Route } from "react-router-dom";
-import { useSelector } from 'react-redux';
 import ReactTooltip from 'react-tooltip';
 
 import { Container, Menu, PageBody } from './AppStyled';
@@ -12,9 +11,7 @@ import PrivateRoute from './components/PrivateRoute';
 import MenuItem from './components/MenuItem'
 import Cart from './components/Cart'
 
-export default () => {
-    const name = useSelector(state => state.user.name);
-
+export default function App() {
     return (
         <BrowserRouter>
             <Container>
@@ -36,6 +33,9 @@ export default () => {
                         </PrivateRoute>
                         <Route path="/tela2/:nome">
                             <Tela2Screen />
+                        </Route>
+                        <Route>
+                            <div role="status">Página não encontrada.</div>
                         </Route>
                     </Switch>
                 </PageBody>

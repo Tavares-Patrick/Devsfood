@@ -11,7 +11,7 @@ import {
     ProductButton
     } from './styled';
 
-export default ({data, onClick}) => {
+export default function ProductItem({data, onClick}) {
 
     const handleClick = () => {
         onClick(data);
@@ -24,7 +24,7 @@ export default ({data, onClick}) => {
             </ProductPhotoArea>
             <ProductInfoArea>
                 <ProductName>{data.name}</ProductName>
-                <ProductPrice>R$ {data.price}</ProductPrice>
+                <ProductPrice>R$ {Number(data.price || 0).toFixed(2)}</ProductPrice>
                 <ProductIngredients>{data.ingredients}</ProductIngredients>
             </ProductInfoArea>
             <ProductButtonArea>

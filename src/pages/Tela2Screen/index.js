@@ -3,7 +3,7 @@ import { useHistory, useParams } from "react-router-dom";
 import { useSelector, useDispatch } from 'react-redux';
 import { Container, Titulo } from './styled';
 
-export default () => {
+export default function Tela2Screen() {
     const history = useHistory();
     const dispatch = useDispatch();
 

@@ -1,28 +1,34 @@
-let BASE = 'https://api.b7web.com.br/devsfood/api';
+const BASE = 'https://api.b7web.com.br/devsfood/api';
 
-export default {
+const request = async (url) => {
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error(`Falha na API (${response.status}).`);
+    }
+
+    return response.json();
+};
+
+const api = {
     getCategories: async () => {
-        // GET /categories
-        const res =await fetch(BASE+'/categories');
-        const json = await res.json();
-        return json;
+        return request(`${BASE}/categories`);
     },
     getProducts: async (category, page, search) => {
-        // GET /products ([search, page, category])
-        let fields = {};
+        const fields = {};
         if(category !== 0) {
             fields.category = category;
-        } 
+        }
         if(page > 0) {
             fields.page = page;
         }
         if(search !== '') {
             fields.search = search;
         }
-        let queryString = new URLSearchParams(fields).toString();
-        const res = await fetch(BASE + '/products?' + queryString);
-        const json = await res.json();
-
-        return json;
+        const queryString = new URLSearchParams(fields).toString();
+        const url = `${BASE}/products${queryString ? `?${queryString}` : ''}`;
+        return request(url);
     }
 };
+
+export default api;

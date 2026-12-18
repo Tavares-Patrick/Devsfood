@@ -11,9 +11,9 @@ import {
 
 export default function Address({ initialAddress, onChange }) {
   const [address, setAddress] = useState({
-    cep: '',
+    cep: initialAddress.cep || '',
     street: initialAddress.street || '',
-    number: '',
+    number: initialAddress.number || '',
     cityState: initialAddress.cityState || '',
     complement: initialAddress.place || ''
   });
@@ -24,12 +24,13 @@ export default function Address({ initialAddress, onChange }) {
     if (cep.length === 8) {
       try {
         const response = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+        if (!response.ok) throw new Error(`Falha na consulta de CEP (${response.status}).`);
         const data = await response.json();
         if (!data.erro) {
           setAddress(prev => ({
             ...prev,
-            street: `${data.logradouro}`,
-            cityState: `${data.localidade}, ${data.uf}`
+            street: data.logradouro || prev.street,
+            cityState: [data.localidade, data.uf].filter(Boolean).join(', ') || prev.cityState
           }));
         } else {
           alert('CEP não encontrado.');
@@ -44,10 +45,21 @@ export default function Address({ initialAddress, onChange }) {
   };
 
   const handleSave = () => {
+    const cep = address.cep.replace(/\D/g, '');
+    if (cep.length !== 8) {
+      alert('Informe um CEP válido com 8 dígitos.');
+      return;
+    }
+    if (!address.street.trim() || !address.number.trim()) {
+      alert('Informe o endereço e o número antes de salvar.');
+      return;
+    }
+
     setEditing(false);
     onChange({
-      cep: address.cep,
-      street: `${address.street}, ${address.number}`,
+      cep: cep.replace(/^(\d{5})(\d{3})$/, '$1-$2'),
+      street: address.street.trim(),
+      number: address.number.trim(),
       place: address.complement,
       cityState: address.cityState
     });

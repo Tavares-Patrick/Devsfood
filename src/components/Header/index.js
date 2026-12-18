@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Container, Logo, SearchInput } from './styled';
 
-export default ({search, onSearch}) => {
+export default function Header({search, onSearch}) {
     const [inputActive, setInputActive ] = useState(search === '' ? false : true);
 
     const handleInputFocus = () => {
